@@ -73,12 +73,24 @@ def cond_mean_observed(mu_y, mu_x, rho, sigma_y=SIGMA_Y):
     """
     return mu_y + rho * sigma_y * norm.pdf(mu_x) / norm.cdf(mu_x)
 
-
 def cond_mean_missing(mu_y, mu_x, rho, sigma_y=SIGMA_Y):
     """
     Code the missing conditional mean as in Proposition 3.1
     """
     return mu_y - rho * sigma_y * norm.pdf(mu_x) / norm.cdf(-mu_x)
+
+def zeta(y, mu_y, mu_x, rho, sigma_y=SIGMA_Y):
+    """
+    Code the Zeta like in Lemma 3.1 
+    """
+    return (mu_x + rho * (y - mu_y) / sigma_y) / np.sqrt(1 - rho**2)
+
+def weights(y, mu_y, mu_x, rho, sigma_y=SIGMA_Y):
+    """
+    Code the weights like in Lemma 3.1
+    """
+    z = zeta(y, mu_y, mu_x, rho, sigma_y)
+    return norm.cdf(-z) / norm.cdf(z)
 
 # RUNNING
 n=4
