@@ -90,7 +90,16 @@ def weights(y, mu_y, mu_x, rho, sigma_y=SIGMA_Y):
     Code the weights like in Lemma 3.1
     """
     z = zeta(y, mu_y, mu_x, rho, sigma_y)
-    return norm.cdf(-z) / norm.cdf(z)
+    w = norm.cdf(-z) / norm.cdf(z)
+    return w
+
+def hide_rows(w, n_rows_hide, rng):
+    """
+    Returns the subset of rows to hide. pi is calculated according to equation 3.3.
+    """
+    pi = w / w.sum()
+    n_obs=len(w)
+    return rng.choice(n_obs, size=n_rows_hide, replace=True, p=pi)
 
 # RUNNING
 n=4
