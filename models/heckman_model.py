@@ -1,4 +1,5 @@
 import numpy as np
+from scipy.stats import norm
 
 # We model the data generating process here.
 
@@ -65,3 +66,25 @@ def simulate_heckman(
 
     # All of these have shape of nx1, except for Z which is nx2.
     # So each person (observation) has their own variables. 
+
+def cond_mean_observed(mu_y, mu_x, rho, sigma_y=SIGMA_Y):
+    """
+    Code the observed conditional mean as in Proposition 3.1
+    """
+    return mu_y + rho * sigma_y * norm.pdf(mu_x) / norm.cdf(mu_x)
+
+
+def cond_mean_missing(mu_y, mu_x, rho, sigma_y=SIGMA_Y):
+    """
+    Code the missing conditional mean as in Proposition 3.1
+    """
+    return mu_y - rho * sigma_y * norm.pdf(mu_x) / norm.cdf(-mu_x)
+
+# RUNNING
+n=4
+rho=0.5
+seed=33
+
+dict_dgp=simulate_heckman(n, rho, seed)
+cond_mean_observed(dict_dgp["mu_y"], dict_dgp["mu_x"], rho)
+cond_mean_missing(dict_dgp["mu_y"], dict_dgp["mu_x"], rho)
